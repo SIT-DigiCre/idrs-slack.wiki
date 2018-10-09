@@ -23,20 +23,20 @@ $ sudo make altinstall
 ### pipインストール
 pipはPythonパッケージを容易に管理できるようにするためのツールです．インストールに関して詳しくは[pipの公式記事](https://pip.pypa.io/en/stable/installing/)を参照してください．
 ```
-curl -O https://bootstrap.pypa.io/get-pip.py
-python3 get-pip.py
+$ curl -O https://bootstrap.pypa.io/get-pip.py
+$ python3 get-pip.py
 ```
 これで完了です．ただし，後述しますが，pipenvとの都合上，記事記載現在，最新のpip==18.1は使えなかったため，1つバージョンを落とした18.0をインストールしました．
 ```
-pip install pip==18.0
+$ pip install pip==18.0
 ```
 上手くいけばこれで完了です．
 ### pipenvインストール
 Pythonでのプロジェクトで利用するパッケージ依存の問題を簡単に解消するため，ここではpipenvを利用しています．  
 pipenv自体のインストールから，仮想環境のインストールまでが以下のコマンドで完了します．事前にcdでリポジトリのディレクトリに移動しておいてください．
 ```
-pip install --user pipenv
-pipenv install
+$ pip install --user pipenv
+$ pipenv install
 ```
 pipenvは，記事記載現在，pip==18.1との問題を抱えています．`no module...`等のエラーが発生した場合，pip==18.0をインストールしてください．  
 もし`pipenv install`がPipfile.lockとのhashチェックで失敗する場合，Raspberry Piが独自のパッケージリポジトリを利用しているなどの問題が考えられます([参考](https://github.com/pypa/pipenv/issues/1191))．その場合は，`pipenv install --skip-lock`で問題を回避することができます．  
