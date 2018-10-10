@@ -1,7 +1,35 @@
 本プロジェクトでは，Slackに投稿するためのハードウェアとしてRaspberry Pi Zero WHを利用しています．  
 本記事では，Raspberry Pi Zero WHのセットアップについて，実際に行った手順をもとに，簡単な説明をします．  
 
-# Raspberry Piソフトウェアセットアップ
+# ハードウェア/接続セットアップ
+## ネットワーク接続
+### WiFi接続
+ネットワークへはWiFiで接続します．通常，WPA2-PSKでは簡単な手順でこのセクションは終了しますが，大学ネットワークに接続して利用する都合上，ここではWPA2-PEAPを利用する必要が有ります．このための手順が複雑で，明確で決定的なドキュメントを見つけられなかったため，ここで詳しく説明します．  
+先ずは以下のファイルを次のように編集しましょう:  
+`/etc/wpa_supplicant/wpa_supplicant.conf`
+```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=JP
+
+network={
+        ssid="eduroam"
+        scan_ssid=1
+        key_mgmt=WPA-EAP
+        eap=PEAP
+        identity="[学籍番号]@shibaura-it.ac.jp"
+        password=hash:xxxxxxxx
+        phase1="peaplabel=0"
+        phase2="auth=MSCHAPV2"
+}
+```
+ハッシュ化されたパスワードは`echo -n "[パスワード]" | iconv -t utf16le | openssl md4`で求まります．  
+編集が終わったら，次のコマンドを実行します．`wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf -B`  
+`/etc/wpa_supplicant/wpa_supplicant.conf`ファイルを確認し，もし変更されていれば，また上と同じ内容に書き換えて，再起動します．  
+この手順で接続が完了します．  
+詳細は[この記事](https://eparon.me/2016/09/09/rpi3-enterprise-wifi.html)がよくまとまっていて良いでしょう．
+
+# ソフトウェアセットアップ
 ## Python環境構築
 Raspberry PiからI2C入出力，Slackへの投稿を行うために，ドキュメント/ライブラリが多くコードが短くメンテナンスがしやすいPythonをメインの開発言語として選択しました．  
 本セクションでは，Python，pip，pipenvの環境構築について説明します．
