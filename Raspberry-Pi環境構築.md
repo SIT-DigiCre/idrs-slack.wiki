@@ -24,6 +24,7 @@ network={
 }
 ```
 ハッシュ化されたパスワードは`echo -n "[パスワード]" | iconv -t utf16le | openssl md4`で求まります．  
+[上の設定を自動で生成するプログラム](https://gist.github.com/cordx56/606d02baa49f28c60917444a8798983e)を用意したので，必要に応じてご利用ください．  
 編集が終わったら，次のコマンドを実行します．`wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf -B`  
 `/etc/wpa_supplicant/wpa_supplicant.conf`ファイルを確認し，もし変更されていれば，また上と同じ内容に書き換えて，再起動します．  
 この手順で接続が完了します．  
