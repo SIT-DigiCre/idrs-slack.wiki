@@ -31,12 +31,19 @@ network={
 詳細は[この記事](https://eparon.me/2016/09/09/rpi3-enterprise-wifi.html)がよくまとまっていて良いでしょう．
 
 # ソフトウェアセットアップ
-## Python環境構築
+## Docker環境構築
 Raspberry PiからI2C入出力，Slackへの投稿を行うために，ドキュメント/ライブラリが多くコードが短くメンテナンスがしやすいPythonをメインの開発言語として選択しました．  
-本セクションでは，Python，pip，pipenvの環境構築について説明します．  
+本セクションではDocker，Python，pip，pipenvの環境構築について説明します．  
 旧記事も残しますが，本セクションの内容は開発中に環境をDockerに移行した為，大幅に変更しています．
 ### Dockerインストール
+Dockerは最新のものを簡単にインストールする為に，公式配布のスクリプトを利用します．
+```
+$ curl -sSL https://get.docker.com/ | sh
+$ sudo usermod -aG docker [username]
+```
+Dockerをインストールしたら，リポジトリ内のスクリプトが基本的に自動でDocker buildなどを行ってくれます．これで環境構築は終わりです．
 
+## Python環境構築(旧環境構築記事)
 ### Pythonインストール
 Raspberry Pi上で`apt install python3`でインストールできるのは記事記載現在でPython3.5になっています．  
 手元の開発環境ではPython3.7を使っており，pipenvもこれに合わせて作成しているので，Raspberry Pi上のPythonバージョンもこれに合わせるため，Python3.7をコンパイル，インストールします．
